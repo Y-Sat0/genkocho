@@ -1,0 +1,34 @@
+:root { --bg: #fbfaf7; --fg: #1c1b19; --sub: #e8e5dd; }
+:root[data-theme="1"] { --bg: #f1e7d0; --fg: #33291a; --sub: #e0d2b2; }
+:root[data-theme="2"] { --bg: #141414; --fg: #d6d3cc; --sub: #2a2a2a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif;
+  display: flex; flex-direction: column; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+header { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--sub); }
+h1 { flex: 1; margin: 0; font-size: 1rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+button, input, textarea { font: inherit; color: var(--fg); background: var(--sub); border: 1px solid var(--sub); border-radius: 8px; }
+button { min-height: 40px; padding: 4px 12px; }
+button[aria-pressed="true"] { border-color: var(--fg); font-weight: bold; }
+#status { margin: 0; padding: 4px 12px; font-size: .85rem; }
+#status:empty { display: none; }
+section { flex: 1; min-height: 0; overflow: auto; padding: 10px; }
+#settings label { display: block; margin-bottom: 10px; }
+#settings input { display: block; width: 100%; padding: 8px; }
+#settings button { margin: 0 8px 8px 0; }
+#list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+#list button { text-align: left; padding: 10px 14px; }
+#list .unsent { border-color: var(--fg); }
+#reader { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+#tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 10px; flex-shrink: 0; }
+#tools button { white-space: nowrap; font-size: .85rem; }
+#body { flex: 1; min-height: 0; overflow: auto; padding: 12px 18px; line-height: 1.9;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
+#body p { margin: 0; }
+#body.vertical { writing-mode: vertical-rl; }
+#nav { display: flex; justify-content: space-between; padding: 6px 10px; border-top: 1px solid var(--sub); flex-shrink: 0; }
+#nav button:disabled { opacity: .4; }
+dialog { width: min(96vw, 800px); height: 70dvh; background: var(--bg); color: var(--fg); border: 1px solid var(--fg); border-radius: 12px; padding: 10px; }
+dialog[open] { display: flex; flex-direction: column; gap: 8px; margin-top: 4dvh; }
+dialog textarea { flex: 1; width: 100%; padding: 10px; line-height: 1.7; resize: none; }
+dialog div { display: flex; justify-content: flex-end; gap: 8px; }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>原稿帳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="back" type="button" hidden>戻る</button>
+  <h1 id="title">原稿帳</h1>
+  <button id="open-settings" type="button">設定</button>
+</header>
+<p id="status" role="status"></p>
+
+<section id="settings" hidden>
+  <p>このリポジトリだけに「Contents: Read and write」を許可した fine-grained トークンを入れます。トークンはこの端末にだけ保存します。</p>
+  <label>リポジトリ（持ち主/名前）<input id="repo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label>ブランチ<input id="branch" value="main" autocomplete="off" autocapitalize="off"></label>
+  <label>トークン<input id="token" type="password" autocomplete="off"></label>
+  <button id="save-settings" type="button">保存して開く</button>
+  <button id="clear-settings" type="button">この端末の設定と控えを全部消す</button>
+</section>
+
+<section id="listing" hidden>
+  <button id="save-all" type="button" hidden>この作品を端末に保存（圏外用）</button>
+  <div id="list"></div>
+</section>
+
+<section id="reader" hidden>
+  <div id="tools">
+    <button id="vertical" type="button" aria-pressed="false">縦書き</button>
+    <button id="smaller" type="button">小さく</button>
+    <button id="larger" type="button">大きく</button>
+    <button id="theme" type="button">色</button>
+    <button id="edit-mode" type="button" aria-pressed="false">直す</button>
+    <button id="edit-all" type="button">全文を直す</button>
+    <button id="send" type="button" hidden>送る</button>
+    <button id="copy" type="button" hidden>全文をコピー</button>
+    <button id="discard" type="button" hidden>直しを捨てる</button>
+  </div>
+  <article id="body" lang="ja"></article>
+  <nav id="nav" hidden>
+    <button id="prev" type="button">前の話</button>
+    <button id="next" type="button">次の話</button>
+  </nav>
+</section>
+
+<dialog id="editor">
+  <textarea id="editor-text" lang="ja"></textarea>
+  <div><button id="editor-cancel" type="button">やめる</button> <button id="editor-ok" type="button">端末に保存</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
